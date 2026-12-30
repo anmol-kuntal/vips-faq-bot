@@ -1,0 +1,91 @@
+[
+  {
+    "thread": 1,
+    "question": "What is the attendance requirement?",
+    "answer": "GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff. Under Ordinance 11, the principal or director at an affiliated institute may condone up to five percentage points of shortage for recorded reasons. Below 70% aggregate, term-end exams are barred under this rule. Approval is discretionary, and I cannot confirm a universal medical certificate requirement.",
+    "sources": [
+      1,
+      2
+    ],
+    "calls": 0
+  },
+  {
+    "thread": 1,
+    "question": "What if mine is 68%?",
+    "answer": "If that percentage is your semester aggregate, this rule applies. GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff. Under Ordinance 11, the principal or director at an affiliated institute may condone up to five percentage points of shortage for recorded reasons. Below 70% aggregate, term-end exams are barred under this rule. Approval is discretionary, and I cannot confirm a universal medical certificate requirement.",
+    "sources": [
+      1,
+      2
+    ],
+    "calls": 0
+  },
+  {
+    "thread": 1,
+    "question": "What are the library hours?",
+    "answer": "VSIT lists a library, but I cannot confirm its opening hours or weekend availability. Check with the library before visiting.",
+    "sources": [
+      9
+    ],
+    "calls": 0
+  },
+  {
+    "thread": 1,
+    "question": "Is it open on Sundays?",
+    "answer": "I cannot confirm the library's weekend availability, including Sundays. Please check with the library before visiting.",
+    "sources": [
+      9
+    ],
+    "calls": 1
+  },
+  {
+    "thread": 2,
+    "question": "When are fees due?",
+    "answer": "I cannot confirm a general semester fee deadline. The 3 August 2026 VIPS notice set 18 August 2026 for outstanding 2026–27 fees for years 2–5 only. Check the fee notice for your programme and batch.",
+    "sources": [
+      10
+    ],
+    "calls": 0
+  },
+  {
+    "thread": 2,
+    "question": "Is there a late penalty for that?",
+    "answer": "I cannot confirm your penalty without the applicable batch notice. The 3 August 2026 VIPS notice for years 2–5 specified a penalty of ₹50 per working day after 18 August through 15 September 2026 only. Do not apply that historical rate to other periods or calculate from calendar days alone.",
+    "sources": [
+      11
+    ],
+    "calls": 1
+  },
+  {
+    "thread": 2,
+    "question": "Can I pay it online?",
+    "answer": "I cannot confirm the payment methods for fees. Please contact the college office.",
+    "sources": [],
+    "calls": 1
+  },
+  {
+    "thread": 3,
+    "question": "What are the library and canteen hours?",
+    "answer": "I cannot confirm the library's opening hours or weekend availability. Similarly, I cannot confirm the canteen hours or payment methods.",
+    "sources": [
+      8,
+      9
+    ],
+    "calls": 1
+  },
+  {
+    "thread": 3,
+    "question": "When does it close?",
+    "answer": "Do you mean the library or the canteen?",
+    "sources": [],
+    "calls": 0
+  },
+  {
+    "thread": 3,
+    "question": "The library",
+    "answer": "VSIT lists a library, but I cannot confirm its opening hours or weekend availability. Check with the library before visiting.",
+    "sources": [
+      9
+    ],
+    "calls": 0
+  }
+]

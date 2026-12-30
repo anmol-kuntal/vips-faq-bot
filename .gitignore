@@ -1,9 +1,18 @@
 .env
+.env.*
+!.env.example
 .venv/
+.venv-*/
 __pycache__/
 .vscode/
 .DS_Store
 eval/cache.json
 .pytest_cache/
+eval/*.tmp
 
-.pytest_cache/
+# Local runtime storage
+/data/
+
+# SQLite analytics and transaction files
+*.sqlite3
+*.sqlite3-*

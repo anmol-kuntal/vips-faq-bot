@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service overview · VIPS FAQ Bot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4fb;color:#14183a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:4vh auto}
+header,section,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #d9deee}
+.brand{font-weight:750;letter-spacing:-.5px;font-size:19px}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:#f2a93b;margin-right:10px}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:24px 0 0}
+h2{font-size:18px;margin:0}
+small,footer,.labels,#since,#status{color:#555e81;font-size:14px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid #c8cee4;background:white;color:#2b3a8c;border-radius:9px;padding:8px 15px;cursor:pointer}
+button:disabled{opacity:.55}
+#status.error{color:#a03124}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 14px}
+article,.panel{background:white;border:1px solid #dce1ef;border-radius:16px;padding:20px}
+article b{display:block;font-size:clamp(24px,3vw,33px);letter-spacing:-.04em;margin:7px 0;font-variant-numeric:tabular-nums}
+article span{color:#424e75;font-weight:600;font-size:15px}
+#bars{display:flex;gap:2%;height:155px;margin:18px 0 7px;border-bottom:1px solid #d9deee;background:repeating-linear-gradient(to top,transparent 0 37px,#eef1f8 37px 38px)}
+.bucket{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;font-weight:600;min-width:0}
+.bar{background:#5266bd;width:80%;border-radius:5px 5px 0 0}
+.bucket:last-child .bar{background:#f2a93b}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 3px;text-align:right;border-top:1px solid #e7eaf5}
+th:first-child,td:first-child{text-align:left;text-transform:capitalize}
+footer{margin:16px 0}
+@media(max-width:740px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}article,.panel{padding:12px}small,.labels{font-size:12px}.bucket{font-size:10px}}
+</style>
+<main>
+<header><div class="brand">VIPS FAQ Bot</div><section><span id="status" role="status">Loading…</span><button id="refresh">Refresh</button></section></header>
+<h1>Service overview</h1>
+<div id="since">POST /ask · All recorded requests</div>
+<div class="grid" id="cards"></div>
+<div class="panel">
+<section><h2>Request volume</h2><small>5-minute intervals · Current interval in gold</small></section>
+<div id="bars"></div>
+<div class="labels"><span id="first"></span><span id="last"></span></div>
+</div>
+<section class="panel" style="margin-top:14px">
+<div><h2>Conversation feedback</h2><small id="votes">No rated conversations yet</small></div>
+<strong id="rating" style="font-size:22px"></strong>
+</section>
+<div class="panel" style="margin-top:14px">
+<section><h2>Unanswered questions</h2><strong id="coverageSummary"></strong></section>
+<small>Unanswered counts standard no-information replies. Uncertain flags phrases like “cannot confirm” and may include useful answers.</small>
+<div style="overflow-x:auto"><table id="coverageTable" hidden>
+<thead><tr><th>Topic</th><th>Unanswered</th><th>Uncertain</th><th>Replies</th></tr></thead>
+<tbody id="coverageRows"></tbody></table></div>
+<small>Since coverage tracking began · Includes cached replies · No message text stored in analytics</small>
+</div>
+<footer id="foot">This page refreshes every 15 seconds.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const pct = (n,d) => d ? (100*n/d).toFixed(1)+"%" : "—";
+const time = t => new Date(t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+function draw(d){
+  el("since").textContent="POST /ask · Tracking since "+new Date(d.started*1000).toLocaleString();
+  const total=d.coverage.reduce((n,r)=>n+r.replies,0);
+  const missing=d.coverage.reduce((n,r)=>n+r.unanswered,0);
+  el("coverageSummary").textContent=total ? missing+" of "+total+" replies · "+pct(missing,total) : "No replies tracked yet";
+  el("coverageTable").hidden=!total;
+  el("coverageRows").replaceChildren(...d.coverage.map(r=>{
+    const row=document.createElement("tr");
+    for(const value of [r.topic,r.unanswered,r.uncertain,r.replies]){
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.append(cell);
+    }
+    return row;
+  }));
+  const votes=d.helpful+d.unhelpful;
+  el("votes").textContent=votes ? d.helpful+" helpful · "+d.unhelpful+" not helpful · "+votes+" rated "+(votes===1?"conversation":"conversations") : "No rated conversations yet";
+  el("rating").textContent=votes ? pct(d.helpful,votes)+" helpful" : "—";
+  const cards=[
+    ["Requests",d.requests,"All completed requests"],
+    ["Avg. latency",d.average_ms===null?"—":d.average_ms+" ms","Includes rejected requests"],
+    ["Cache hit rate",pct(d.cache_hits,d.lookups),d.cache_hits+" hits in "+d.lookups+" lookups"],
+    ["Local answers",d.local,"Rule engine · excludes cache hits"],
+    ["Gemini calls",d.gemini_calls,d.gemini_requests+" requests · includes retries"],
+    ["Server error rate",pct(d.server_errors,d.requests),d.server_errors+" responses with status 5xx"]
+  ];
+  el("cards").replaceChildren(...cards.map(values=>{
+    const card=document.createElement("article");
+    ["span","b","small"].forEach((tag,i)=>{
+      const node=document.createElement(tag);
+      node.textContent=values[i];
+      card.append(node);
+    });
+    return card;
+  }));
+  const max=Math.max(1,...d.traffic.map(b=>b.requests));
+  el("bars").replaceChildren(...d.traffic.map(b=>{
+    const bucket=document.createElement("div"),bar=document.createElement("div");
+    bucket.className="bucket";
+    bucket.title=time(b.start)+" · "+b.requests+" requests";
+    bucket.setAttribute("aria-label",bucket.title);
+    bar.className="bar";
+    bar.style.height=82*b.requests/max+"%";
+    bucket.append(String(b.requests),bar);
+    return bucket;
+  }));
+  el("first").textContent=time(d.traffic[0].start);
+  el("last").textContent=time(d.traffic.at(-1).start)+" – now";
+  el("foot").textContent=d.client_errors+" client errors (4xx), including "+d.limited+
+    " rate-limited requests. Refreshes every 15 seconds.";
+}
+let timer;
+async function refresh(){
+  clearTimeout(timer);
+  el("refresh").disabled=true;
+  const status=el("status");
+  try{
+    const response=await fetch(location.origin + "/dashboard/data",{cache:"no-store"});
+    if(response.status===503){
+      status.textContent="Storage unavailable · Displayed data may be stale · Retrying in 15 seconds";
+      status.className="error";
+      return;
+    }
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    draw(data);
+    status.textContent="Updated "+new Date(data.updated*1000).toLocaleTimeString();
+    status.className="";
+  }catch{
+    status.textContent="Refresh failed · data may be stale";
+    status.className="error";
+  }finally{
+    el("refresh").disabled=false;
+    timer=setTimeout(refresh,15000);
+  }
+}
+el("refresh").onclick=refresh;
+refresh();
+</script>
+</html>

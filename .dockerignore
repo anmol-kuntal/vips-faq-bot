@@ -1,0 +1,17 @@
+# Only send runtime files to the builder.
+**
+!requirements.txt
+!app.py
+!bot.py
+!cli.py
+!event_log.py
+!knowledge.py
+!knowledge_base.json
+!rate_limit.py
+!response_cache.py
+!rules.py
+!static/
+static/**
+!static/index.html
+!dashboard.html
+!metrics.py

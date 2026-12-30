@@ -1,0 +1,20 @@
+[
+  {"category":"factual","question":"In which week do mid-semester exams take place?","expected":[3]},
+  {"category":"factual","question":"How long after the results can I file a revaluation request?","expected":[4]},
+  {"category":"factual","question":"Does VIPS provide a hostel for students?","expected":[7]},
+  {"category":"factual","question":"What are the regular library opening hours and days?","expected":[9]},
+  {"category":"factual","question":"What day is the semester fee due?","expected":[10]},
+  {"category":"factual","question":"What are the regular weekly holidays for each batch?","expected":[6]},
+  {"category":"combined","question":"What attendance do I need in each subject for midsems and when can I apply for condonation?","expected":[1,2]},
+  {"category":"combined","question":"What are the canteen and library hours on Saturdays?","expected":[8,9]},
+  {"category":"combined","question":"When must I pay semester fees and what is the daily late charge?","expected":[10,11]},
+  {"category":"combined","question":"What are the class hours and which days are holidays for each batch?","expected":[5,6]},
+  {"category":"combined","question":"When are finals held and how long after results do I have for revaluation?","expected":[3,4]},
+  {"category":"combined","question":"Does the college have a hostel and how does payment work at the canteen?","expected":[7,8]},
+  {"category":"partial","question":"What time does the library close and how many books may I take home?","expected":[9]},
+  {"category":"partial","question":"How much is the daily late fee and can I pay through UPI?","expected":[11]},
+  {"category":"partial","question":"What document supports a condonation request at 68% attendance and who signs the application?","expected":[2]},
+  {"category":"partial","question":"What time do classes begin and what room is my first lecture in?","expected":[5]},
+  {"category":"partial","question":"What week are midsems and how many marks is each paper worth?","expected":[3]},
+  {"category":"partial","question":"How do I pay at the canteen and what is the price of lunch?","expected":[8]}
+]

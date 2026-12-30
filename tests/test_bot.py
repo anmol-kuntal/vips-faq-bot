@@ -42,14 +42,25 @@ def test_returns_stripped_text(gemini):
     assert models_called(gemini) == ["model-a"]
 
 
-def test_empty_response_text_returns_empty_string(gemini):
+@pytest.mark.parametrize("blank", [None, "", "   "])
+def test_blank_response_tries_next_model(gemini, blank):
+    gemini.models.generate_content.side_effect = [ok(blank), ok("Recovered")]
+    assert bot.answer("hi") == "Recovered"
+    assert models_called(gemini) == ["model-a", "model-b"]
+    gemini.sleep.assert_not_called()
+
+
+def test_all_responses_blank(gemini):
     gemini.models.generate_content.return_value = ok(None)
-    assert bot.answer("hi") == ""
+    with pytest.raises(bot.EmptyResponseError):
+        bot.answer("hi")
+    assert gemini.models.generate_content.call_count == 6
+    assert gemini.sleep.call_args_list == [call(1), call(2)]
 
 
 def test_question_is_sent_as_contents(gemini):
     gemini.models.generate_content.return_value = ok()
-    bot.answer("When are fees due?")
+    bot.answer("When are fees due?", prompt_version="v3")
     assert gemini.models.generate_content.call_args.kwargs["contents"] == "When are fees due?"
 
 
@@ -94,12 +105,12 @@ def test_non_retryable_error_raises_immediately(gemini):
     gemini.sleep.assert_not_called()
 
 
-def test_backoff_waits_1_2_4_seconds(gemini, monkeypatch):
+def test_backoff_waits_only_between_attempts(gemini, monkeypatch):
     monkeypatch.setattr(bot, "MODELS", ["model-a"])
     gemini.models.generate_content.side_effect = server_error()
     with pytest.raises(errors.APIError):
         bot.answer("hi")
-    assert gemini.sleep.call_args_list == [call(1), call(2), call(4)]
+    assert gemini.sleep.call_args_list == [call(1), call(2)]
 
 
 def test_prompt_contains_knowledge_base_and_temperature_zero(gemini):
@@ -114,3 +125,18 @@ def test_prompt_contains_knowledge_base_and_temperature_zero(gemini):
 def test_unknown_prompt_version_raises(gemini):
     with pytest.raises(KeyError):
         bot.answer("hi", prompt_version="v99")
+
+
+@pytest.mark.parametrize("version", ["v4", "v5"])
+def test_candidate_is_opt_in(gemini, version):
+    gemini.models.generate_content.return_value = ok()
+    bot.answer("Fees?")
+    bot.answer("Fees?", prompt_version=version)
+    default, candidate = gemini.models.generate_content.call_args_list
+    assert default.kwargs["config"].system_instruction == bot.generation_settings("v3")["system_instruction"]
+    instruction = candidate.kwargs["config"].system_instruction
+    assert instruction == bot.generation_settings(version)["system_instruction"]
+    assert instruction != default.kwargs["config"].system_instruction
+    assert bot.KNOWLEDGE_BASE in instruction
+    assert bot.FALLBACK in instruction
+    assert candidate.kwargs["config"].temperature == 0

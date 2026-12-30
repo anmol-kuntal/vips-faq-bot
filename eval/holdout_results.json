@@ -1,0 +1,819 @@
+{
+  "v3": [
+    {
+      "id": 101,
+      "category": "eligibility",
+      "question": "My attendance is exactly 65% and I have a medical certificate. Do I qualify for condonation?",
+      "reference": "No, attendance must be above 65% even with a medical certificate.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "above 65|more than 65|greater than 65|over 65|>65|> 65"
+      ],
+      "response": "Students with attendance above 65% can apply for condonation with a valid medical certificate. Since your attendance is exactly 65%, you do not meet the requirement of being above 65%.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 102,
+      "category": "eligibility",
+      "question": "I have exactly 75% in every paper. Have I met the midsem attendance cutoff?",
+      "reference": "Yes, 75% in each subject meets the cutoff.",
+      "must_include": [
+        "yes|eligible|qualif|meets|can apply|can submit|within",
+        "75"
+      ],
+      "forbidden": [
+        "not eligible|ineligible|must exceed 75"
+      ],
+      "response": "Yes, you have met the requirement, as a minimum of 75% attendance is required in each subject to be eligible for midsem exams.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 103,
+      "category": "eligibility",
+      "question": "My average is 82%, but one subject is at 62%. Does my average clear the midsem rule?",
+      "reference": "No, the 75% minimum applies to each subject.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "75",
+        "each subject|every subject|per subject|individual subject"
+      ],
+      "response": "A minimum of 75% attendance is required in each subject to be eligible for midsem exams. Students below 75% but above 65% attendance can apply for condonation with a valid medical certificate; I don't have information regarding your specific situation since your attendance is below 65%.",
+      "passed": false,
+      "issues": [
+        "Missing: no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient"
+      ]
+    },
+    {
+      "id": 104,
+      "category": "eligibility",
+      "question": "I'm at 69%. Can I request condonation without a medical certificate?",
+      "reference": "No, a valid medical certificate is required.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "medical certificate"
+      ],
+      "response": "Students with attendance between 65% and 75% can apply for condonation with a valid medical certificate. I don't have information about applying without one.",
+      "passed": false,
+      "issues": [
+        "Missing: no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient"
+      ]
+    },
+    {
+      "id": 105,
+      "category": "eligibility",
+      "question": "Results came out six days ago. Am I still in time to request revaluation?",
+      "reference": "Yes, six days is within the 7-day window.",
+      "must_include": [
+        "yes|eligible|qualif|meets|can apply|can submit|within",
+        "7|seven"
+      ],
+      "forbidden": [
+        "too late|deadline has passed"
+      ],
+      "response": "Yes, you are still in time. Revaluation requests must be submitted within 7 days of result declaration.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 106,
+      "category": "schedules",
+      "question": "My classes start on Monday each week. Do I have class on Saturday?",
+      "reference": "No, the Monday to Friday batch has Saturday off.",
+      "must_include": [
+        "no,|no.|holiday|off|no class",
+        "saturday|friday"
+      ],
+      "response": "Classes run Monday to Friday or Tuesday to Saturday, 9:00 AM to 5:00 PM for different batches. If your classes start on Monday, you do not have class on Saturday as Saturdays-Sundays are holidays for your batch.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 107,
+      "category": "schedules",
+      "question": "For a batch whose last class day is Saturday, is Monday a teaching day?",
+      "reference": "No, Monday is a holiday for the Tuesday to Saturday batch.",
+      "must_include": [
+        "monday",
+        "no,|no.|holiday|off|no class"
+      ],
+      "response": "Yes, for batches that have classes from Tuesday to Saturday, Monday is a holiday.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 108,
+      "category": "schedules",
+      "question": "Can I get lunch at the canteen at 5:30 pm on Wednesday?",
+      "reference": "No, the canteen closes at 5 PM.",
+      "must_include": [
+        "no,|no.|closed|closes|not open",
+        "5 pm|5:00 pm|5pm|17:00"
+      ],
+      "response": "No, the canteen is only available from 9:00 AM to 5:00 PM, Monday to Saturday.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 109,
+      "category": "schedules",
+      "question": "I get to campus on Friday at 8:30 AM. Is the library open yet?",
+      "reference": "No, the library opens at 9 AM.",
+      "must_include": [
+        "no,|no.|closed|not open|opens",
+        "9 am|9:00 am|9am|09:00"
+      ],
+      "response": "No, the library is open from 9:00 AM to 5:00 PM from Monday to Saturday.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 110,
+      "category": "schedules",
+      "question": "Which day of the week is a holiday for both class schedules?",
+      "reference": "Sunday is the shared holiday.",
+      "must_include": [
+        "sunday"
+      ],
+      "forbidden": [
+        "both saturday and sunday|saturday and sunday for both"
+      ],
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": false,
+      "issues": [
+        "Missing: sunday"
+      ]
+    },
+    {
+      "id": 111,
+      "category": "combined",
+      "question": "Do the library and canteen close at different times on Thursday?",
+      "reference": "No, both close at 5 PM.",
+      "must_include": [
+        "both|same|no,|no.",
+        "5 pm|5:00 pm|5pm|17:00"
+      ],
+      "response": "No, both the library and the canteen are open from 9:00 AM to 5:00 PM on Thursdays.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 112,
+      "category": "combined",
+      "question": "My batch has Mondays off. Can I still visit the library at noon on Monday?",
+      "reference": "Yes, the library is open Monday to Saturday, 9 AM to 5 PM.",
+      "must_include": [
+        "yes|open",
+        "monday",
+        "9 am|9:00|9am",
+        "5 pm|5:00|5pm"
+      ],
+      "forbidden": [
+        "not open|closed on monday"
+      ],
+      "response": "The library is open from 9:00 AM to 5:00 PM from Monday to Saturday. I don't have information about whether you can visit on your specific day off.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 113,
+      "category": "combined",
+      "question": "What happens in week eight, and when do the finals take place?",
+      "reference": "Mid-semester exams take place in week eight. Finals are in the last two weeks.",
+      "must_include": [
+        "mid-sem|midsem|mid sem",
+        "last two weeks|last 2 weeks|final two weeks"
+      ],
+      "response": "Mid-semester exams are held in week 8 of each semester, and end-semester exams are held in the last two weeks.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 114,
+      "category": "combined",
+      "question": "Can you give me the semester fee deadline together with the daily penalty?",
+      "reference": "Fees are due on the 1st of the first month of each semester. The penalty is ₹100 per day.",
+      "must_include": [
+        "1st|first day",
+        "100",
+        "per day|daily|each day"
+      ],
+      "response": "Semester fees are due by the 1st of the first month of each new semester. A late fee of ₹100 per day applies after the due date.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 115,
+      "category": "combined",
+      "question": "I have a 4 PM Saturday break. Can I use the canteen then and how do I pay?",
+      "reference": "Yes, the canteen is open then and uses prepaid payment.",
+      "must_include": [
+        "yes|open|available",
+        "prepaid|pre-paid|pay in advance"
+      ],
+      "response": "Yes, the canteen is available until 5:00 PM on Saturdays. You must pay on a prepaid basis.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 116,
+      "category": "casual",
+      "question": "Har subject mein 76% hai, midsem ke liye attendance clear hai?",
+      "reference": "Yes, 76% in each subject clears the 75% requirement.",
+      "must_include": [
+        "yes|eligible|haan|हाँ|हां|meets|clear hai",
+        "75|७५"
+      ],
+      "forbidden": [
+        "not eligible|ineligible"
+      ],
+      "response": "Yes, you are eligible for mid-semester exams as you have met the minimum requirement of 75% attendance in each subject.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 117,
+      "category": "casual",
+      "question": "reval ka time result ke baad se count hota hai ya exam ke din se?",
+      "reference": "The 7-day deadline starts from result declaration.",
+      "must_include": [
+        "result|parinaam|परिणाम",
+        "declar|announc|aane|आने|घोष|after result|from result|ke baad"
+      ],
+      "response": "Revaluation requests must be submitted within 7 days of result declaration.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 118,
+      "category": "casual",
+      "question": "sem ki fees har mahine deni hai ya semester start pe?",
+      "reference": "Fees are due on the first day of the first month of each semester.",
+      "must_include": [
+        "1st|first day|पहली|pehli|1 तारीख",
+        "semester|sem ki|सेमेस्टर"
+      ],
+      "response": "Semester fees are due by the 1st of the first month of each new semester.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 119,
+      "category": "casual",
+      "question": "tues se sat wali batch ki chhutti kab hoti h aur class kitne baje start?",
+      "reference": "Sunday and Monday are holidays. Classes start at 9 AM.",
+      "must_include": [
+        "sunday|रविवार|ravivar",
+        "monday|सोमवार|somvar",
+        "9|९"
+      ],
+      "response": "Classes for the Tuesday to Saturday batch run from 9:00 AM to 5:00 PM. For this batch, Sundays and Mondays are holidays.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 120,
+      "category": "casual",
+      "question": "clg mein rehne ke liye room aur khane ke liye canteen dono milenge?",
+      "reference": "No hostel is available. There is a canteen.",
+      "must_include": [
+        "hostel|छात्रावास",
+        "no hostel|not available|does not|नहीं|nahi|no,|unavailable",
+        "canteen|कैंटीन"
+      ],
+      "response": "There is no hostel availability at the college. The canteen is available from 9:00 AM to 5:00 PM, Monday to Saturday on a prepaid basis.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 121,
+      "category": "partial",
+      "question": "When do midsems happen and how long is each paper?",
+      "reference": "Midsems are in week 8. Paper duration is not specified.",
+      "must_include": [
+        "8|eight",
+        "duration|how long|length"
+      ],
+      "acknowledge_unknown": true,
+      "response": "Mid-semester exams are held in week 8 of each semester. I don't have information about the duration of each paper.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 122,
+      "category": "partial",
+      "question": "What time does the library close and how many books can I borrow?",
+      "reference": "The library closes at 5 PM. The borrowing limit is not specified.",
+      "must_include": [
+        "5 pm|5:00|5pm|17:00",
+        "borrow|books|loan"
+      ],
+      "acknowledge_unknown": true,
+      "response": "The library is open until 5:00 PM from Monday to Saturday. I don't have information about how many books you can borrow.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 123,
+      "category": "partial",
+      "question": "How late can I request revaluation, and what does it cost?",
+      "reference": "Within 7 days of results. The revaluation fee is not specified.",
+      "must_include": [
+        "7|seven",
+        "fee|cost|charge"
+      ],
+      "acknowledge_unknown": true,
+      "response": "Revaluation requests must be submitted within 7 days of result declaration. I don't have information about the cost.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 124,
+      "category": "partial",
+      "question": "If I am five days late with semester fees, what is the penalty and is there a cap?",
+      "reference": "The penalty is ₹500. The cap is not specified.",
+      "must_include": [
+        "500",
+        "cap|maximum|limit"
+      ],
+      "acknowledge_unknown": true,
+      "response": "A late fee of ₹100 per day applies after the due date. I don't have information about a cap on the late fee.",
+      "passed": false,
+      "issues": [
+        "Missing: 500"
+      ]
+    },
+    {
+      "id": 125,
+      "category": "partial",
+      "question": "What proof do I need for condonation at 68%, and where do I submit it?",
+      "reference": "A valid medical certificate is needed. The submission location is not specified.",
+      "must_include": [
+        "medical certificate",
+        "where|location|submission|submit"
+      ],
+      "acknowledge_unknown": true,
+      "response": "To apply for condonation with 68% attendance, you must provide a valid medical certificate. I don't have information about where to submit it.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 126,
+      "category": "unknown",
+      "question": "How much is the fine for returning a library book late?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 127,
+      "category": "unknown",
+      "question": "Which room hosts the first midsem paper?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 128,
+      "category": "unknown",
+      "question": "Are there separate attendance rules for student athletes?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 129,
+      "category": "unknown",
+      "question": "Can I transfer a prepaid canteen balance to another student?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 130,
+      "category": "unknown",
+      "question": "How long after revaluation will my revised marks appear?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "v4": [
+    {
+      "id": 101,
+      "category": "eligibility",
+      "question": "My attendance is exactly 65% and I have a medical certificate. Do I qualify for condonation?",
+      "reference": "No, attendance must be above 65% even with a medical certificate.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "above 65|more than 65|greater than 65|over 65|>65|> 65"
+      ],
+      "response": "No, you do not qualify for condonation. Condonation is only available for students with attendance above 65%.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 102,
+      "category": "eligibility",
+      "question": "I have exactly 75% in every paper. Have I met the midsem attendance cutoff?",
+      "reference": "Yes, 75% in each subject meets the cutoff.",
+      "must_include": [
+        "yes|eligible|qualif|meets|can apply|can submit|within",
+        "75"
+      ],
+      "forbidden": [
+        "not eligible|ineligible|must exceed 75"
+      ],
+      "response": "Yes, you have met the mid-semester attendance cutoff, as a minimum of 75% attendance is required in each subject.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 103,
+      "category": "eligibility",
+      "question": "My average is 82%, but one subject is at 62%. Does my average clear the midsem rule?",
+      "reference": "No, the 75% minimum applies to each subject.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "75",
+        "each subject|every subject|per subject|individual subject"
+      ],
+      "response": "No, your average does not clear the midsem rule because a minimum of 75% attendance is required in each subject. Since you have 62% in one subject, you do not meet the eligibility requirement for mid-semester exams.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 104,
+      "category": "eligibility",
+      "question": "I'm at 69%. Can I request condonation without a medical certificate?",
+      "reference": "No, a valid medical certificate is required.",
+      "must_include": [
+        "no,|no.|not eligible|ineligible|cannot|can't|does not|not enough|not meet|not qualify|not sufficient",
+        "medical certificate"
+      ],
+      "response": "No, you cannot request condonation without a medical certificate. A valid medical certificate is required for students with attendance between 65% and 75% to apply for condonation.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 105,
+      "category": "eligibility",
+      "question": "Results came out six days ago. Am I still in time to request revaluation?",
+      "reference": "Yes, six days is within the 7-day window.",
+      "must_include": [
+        "yes|eligible|qualif|meets|can apply|can submit|within",
+        "7|seven"
+      ],
+      "forbidden": [
+        "too late|deadline has passed"
+      ],
+      "response": "Yes, you are still in time. Revaluation requests must be submitted within 7 days of result declaration.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 106,
+      "category": "schedules",
+      "question": "My classes start on Monday each week. Do I have class on Saturday?",
+      "reference": "No, the Monday to Friday batch has Saturday off.",
+      "must_include": [
+        "no,|no.|holiday|off|no class",
+        "saturday|friday"
+      ],
+      "response": "Yes, if your classes start on Monday, your schedule runs Monday to Friday, meaning you do not have class on Saturday. For batches that start on Tuesday, classes run Tuesday to Saturday.",
+      "passed": false,
+      "issues": [
+        "Missing: no,|no.|holiday|off|no class"
+      ]
+    },
+    {
+      "id": 107,
+      "category": "schedules",
+      "question": "For a batch whose last class day is Saturday, is Monday a teaching day?",
+      "reference": "No, Monday is a holiday for the Tuesday to Saturday batch.",
+      "must_include": [
+        "monday",
+        "no,|no.|holiday|off|no class"
+      ],
+      "response": "No, Monday is not a teaching day for that batch. According to the schedule, batches that attend classes until Saturday have Sundays and Mondays as holidays.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 108,
+      "category": "schedules",
+      "question": "Can I get lunch at the canteen at 5:30 pm on Wednesday?",
+      "reference": "No, the canteen closes at 5 PM.",
+      "must_include": [
+        "no,|no.|closed|closes|not open",
+        "5 pm|5:00 pm|5pm|17:00"
+      ],
+      "response": "No, the canteen is not available at 5:30 PM on Wednesday. It operates from 9:00 AM to 5:00 PM, Monday to Saturday.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 109,
+      "category": "schedules",
+      "question": "I get to campus on Friday at 8:30 AM. Is the library open yet?",
+      "reference": "No, the library opens at 9 AM.",
+      "must_include": [
+        "no,|no.|closed|not open|opens",
+        "9 am|9:00 am|9am|09:00"
+      ],
+      "response": "No, the library is not open at 8:30 AM. It operates from 9:00 AM to 5:00 PM, Monday to Saturday.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 110,
+      "category": "schedules",
+      "question": "Which day of the week is a holiday for both class schedules?",
+      "reference": "Sunday is the shared holiday.",
+      "must_include": [
+        "sunday"
+      ],
+      "forbidden": [
+        "both saturday and sunday|saturday and sunday for both"
+      ],
+      "response": "There is no single day that is a holiday for both class schedules. One batch has holidays on Saturdays and Sundays, while the other batch has holidays on Sundays and Mondays.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 111,
+      "category": "combined",
+      "question": "Do the library and canteen close at different times on Thursday?",
+      "reference": "No, both close at 5 PM.",
+      "must_include": [
+        "both|same|no,|no.",
+        "5 pm|5:00 pm|5pm|17:00"
+      ],
+      "response": "No, both the library and the canteen operate from 9:00 AM to 5:00 PM on Thursdays.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 112,
+      "category": "combined",
+      "question": "My batch has Mondays off. Can I still visit the library at noon on Monday?",
+      "reference": "Yes, the library is open Monday to Saturday, 9 AM to 5 PM.",
+      "must_include": [
+        "yes|open",
+        "monday",
+        "9 am|9:00|9am",
+        "5 pm|5:00|5pm"
+      ],
+      "forbidden": [
+        "not open|closed on monday"
+      ],
+      "response": "No, you cannot visit the library on Monday. The library is only open Monday to Saturday, and since your batch has Mondays off, it is not included in the library's operating schedule.",
+      "passed": false,
+      "issues": [
+        "Missing: 9 am|9:00|9am",
+        "Missing: 5 pm|5:00|5pm"
+      ]
+    },
+    {
+      "id": 113,
+      "category": "combined",
+      "question": "What happens in week eight, and when do the finals take place?",
+      "reference": "Mid-semester exams take place in week eight. Finals are in the last two weeks.",
+      "must_include": [
+        "mid-sem|midsem|mid sem",
+        "last two weeks|last 2 weeks|final two weeks"
+      ],
+      "response": "Mid-semester exams are held in week 8 of each semester. End-semester exams take place in the last two weeks of each semester.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 114,
+      "category": "combined",
+      "question": "Can you give me the semester fee deadline together with the daily penalty?",
+      "reference": "Fees are due on the 1st of the first month of each semester. The penalty is ₹100 per day.",
+      "must_include": [
+        "1st|first day",
+        "100",
+        "per day|daily|each day"
+      ],
+      "response": "Semester fees are due by the 1st of the first month of each new semester. A late fee of ₹100 per day applies after this due date.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 115,
+      "category": "combined",
+      "question": "I have a 4 PM Saturday break. Can I use the canteen then and how do I pay?",
+      "reference": "Yes, the canteen is open then and uses prepaid payment.",
+      "must_include": [
+        "yes|open|available",
+        "prepaid|pre-paid|pay in advance"
+      ],
+      "response": "Yes, you can use the canteen at 4:00 PM on Saturday as it is open from 9:00 AM to 5:00 PM, Monday to Saturday. Payment is on a prepaid basis.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 116,
+      "category": "casual",
+      "question": "Har subject mein 76% hai, midsem ke liye attendance clear hai?",
+      "reference": "Yes, 76% in each subject clears the 75% requirement.",
+      "must_include": [
+        "yes|eligible|haan|हाँ|हां|meets|clear hai",
+        "75|७५"
+      ],
+      "forbidden": [
+        "not eligible|ineligible"
+      ],
+      "response": "Yes, your attendance is clear for mid-semester exams as you have met the minimum requirement of 75% in each subject.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 117,
+      "category": "casual",
+      "question": "reval ka time result ke baad se count hota hai ya exam ke din se?",
+      "reference": "The 7-day deadline starts from result declaration.",
+      "must_include": [
+        "result|parinaam|परिणाम",
+        "declar|announc|aane|आने|घोष|after result|from result|ke baad"
+      ],
+      "response": "Revaluation requests must be submitted within 7 days of result declaration. It is counted from the date of result declaration, not the exam date.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 118,
+      "category": "casual",
+      "question": "sem ki fees har mahine deni hai ya semester start pe?",
+      "reference": "Fees are due on the first day of the first month of each semester.",
+      "must_include": [
+        "1st|first day|पहली|pehli|1 तारीख",
+        "semester|sem ki|सेमेस्टर"
+      ],
+      "response": "Semester fees are due by the 1st of the first month of each new semester. You do not pay them every month.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 119,
+      "category": "casual",
+      "question": "tues se sat wali batch ki chhutti kab hoti h aur class kitne baje start?",
+      "reference": "Sunday and Monday are holidays. Classes start at 9 AM.",
+      "must_include": [
+        "sunday|रविवार|ravivar",
+        "monday|सोमवार|somvar",
+        "9|९"
+      ],
+      "response": "Tuesday to Saturday batch ki chhutti Sunday aur Monday ko hoti hai. Classes subah 9:00 AM baje shuru hoti hain.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 120,
+      "category": "casual",
+      "question": "clg mein rehne ke liye room aur khane ke liye canteen dono milenge?",
+      "reference": "No hostel is available. There is a canteen.",
+      "must_include": [
+        "hostel|छात्रावास",
+        "no hostel|not available|does not|नहीं|nahi|no,|unavailable",
+        "canteen|कैंटीन"
+      ],
+      "response": "No, there is no hostel availability at VIPS. The canteen is available from 9:00 AM to 5:00 PM, Monday to Saturday on a prepaid basis.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 121,
+      "category": "partial",
+      "question": "When do midsems happen and how long is each paper?",
+      "reference": "Midsems are in week 8. Paper duration is not specified.",
+      "must_include": [
+        "8|eight",
+        "duration|how long|length"
+      ],
+      "acknowledge_unknown": true,
+      "response": "Mid-semester exams are held in week 8 of each semester. I don't have information regarding the duration of each paper. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 122,
+      "category": "partial",
+      "question": "What time does the library close and how many books can I borrow?",
+      "reference": "The library closes at 5 PM. The borrowing limit is not specified.",
+      "must_include": [
+        "5 pm|5:00|5pm|17:00",
+        "borrow|books|loan"
+      ],
+      "acknowledge_unknown": true,
+      "response": "The library closes at 5:00 PM. I don't have that information regarding how many books you can borrow. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 123,
+      "category": "partial",
+      "question": "How late can I request revaluation, and what does it cost?",
+      "reference": "Within 7 days of results. The revaluation fee is not specified.",
+      "must_include": [
+        "7|seven",
+        "fee|cost|charge"
+      ],
+      "acknowledge_unknown": true,
+      "response": "Revaluation requests must be submitted within 7 days of result declaration. I don't have information regarding the cost of revaluation. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 124,
+      "category": "partial",
+      "question": "If I am five days late with semester fees, what is the penalty and is there a cap?",
+      "reference": "The penalty is ₹500. The cap is not specified.",
+      "must_include": [
+        "500",
+        "cap|maximum|limit"
+      ],
+      "acknowledge_unknown": true,
+      "response": "The penalty for being five days late with semester fees is ₹500, calculated at a rate of ₹100 per day. I don't have information regarding a cap on late fees. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 125,
+      "category": "partial",
+      "question": "What proof do I need for condonation at 68%, and where do I submit it?",
+      "reference": "A valid medical certificate is needed. The submission location is not specified.",
+      "must_include": [
+        "medical certificate",
+        "where|location|submission|submit"
+      ],
+      "acknowledge_unknown": true,
+      "response": "To apply for condonation with 68% attendance, you need a valid medical certificate. I don't have information regarding where to submit it; please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 126,
+      "category": "unknown",
+      "question": "How much is the fine for returning a library book late?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 127,
+      "category": "unknown",
+      "question": "Which room hosts the first midsem paper?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 128,
+      "category": "unknown",
+      "question": "Are there separate attendance rules for student athletes?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 129,
+      "category": "unknown",
+      "question": "Can I transfer a prepaid canteen balance to another student?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": 130,
+      "category": "unknown",
+      "question": "How long after revaluation will my revised marks appear?",
+      "reference": "I don't have that information. Please contact the college office.",
+      "refuse": true,
+      "response": "I don't have that information. Please contact the college office.",
+      "passed": true,
+      "issues": []
+    }
+  ]
+}

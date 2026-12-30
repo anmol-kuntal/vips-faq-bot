@@ -1,0 +1,245 @@
+{
+  "institute": "Vivekananda Institute Of Professional Studies",
+  "verified": [
+    {
+      "id": 1,
+      "section": "Attendance",
+      "question": "What is the general attendance requirement?",
+      "text": "GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff.",
+      "url": "https://ipu.ac.in/Pubinfo2024/ntchord11150124.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 2,
+      "section": "Attendance",
+      "question": "Can attendance shortage be condoned?",
+      "text": "Under Ordinance 11, the principal or director at an affiliated institute may condone up to five percentage points of shortage for recorded reasons. Below 70% aggregate, term-end exams are barred under this rule. Approval is discretionary, and I cannot confirm a universal medical certificate requirement.",
+      "url": "https://ipu.ac.in/Pubinfo2024/ntchord11150124.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 3,
+      "section": "Exams",
+      "question": "When are minor and term-end exams?",
+      "text": "For 2026–27 under Ordinance 11, centralized undergraduate minor exams are scheduled for teaching week 8. Term-end windows including preparatory leave are 7 December 2026–3 January 2027 and 24 May–20 June 2027. Check your programme date sheet for paper dates.",
+      "url": "https://www.ipu.ac.in/Pubinfo2026/nt010620261113.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 4,
+      "section": "Exams",
+      "question": "How does rechecking differ from revaluation?",
+      "text": "For covered term-end papers, apply for paid rechecking within two weeks of the declaration date on the result PDF. Rechecking checks for unmarked answers and addition errors. I cannot confirm a full revaluation deadline.",
+      "url": "https://ipu.ac.in/Pubinfo2024/nt050224500%20%283%29.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 5,
+      "section": "Timetable",
+      "question": "What are the class timings?",
+      "text": "The 2026–27 Ordinance 11 calendar lists five teaching days a week. I cannot confirm your class hours or weekdays. Check your current section timetable.",
+      "url": "https://www.ipu.ac.in/Pubinfo2026/nt010620261113.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 6,
+      "section": "Timetable",
+      "question": "Which days are holidays?",
+      "text": "I cannot confirm fixed weekly holidays for VIPS batches. The 2026–27 university calendar allows Saturday classes to address admission delays. Check your batch timetable and current notices.",
+      "url": "https://www.ipu.ac.in/Pubinfo2026/nt010620261113.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 7,
+      "section": "Hostel",
+      "question": "Is there a hostel?",
+      "text": "VSET describes accommodation as an external arrangement for engineering students. I cannot confirm hostel availability or fees across VIPS. Check with the college before arranging accommodation.",
+      "url": "https://learn.engineering.vips.edu/answers/learn-hostel-and-accommodation-delhi-after-12th-in-delhi",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 8,
+      "section": "Canteen",
+      "question": "When is the canteen open?",
+      "text": "I cannot confirm the canteen hours or payment methods. Please check with the canteen or contact the college office.",
+      "url": "https://www.vips.edu/contact-us",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 9,
+      "section": "Library",
+      "question": "When is the library open?",
+      "text": "VSIT lists a library, but I cannot confirm its opening hours or weekend availability. Check with the library before visiting.",
+      "url": "https://www.vips.edu/vsit/infrastructure/library",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 10,
+      "section": "Fees",
+      "question": "When are fees due?",
+      "text": "I cannot confirm a general semester fee deadline. The 3 August 2026 VIPS notice set 18 August 2026 for outstanding 2026–27 fees for years 2–5 only. Check the fee notice for your programme and batch.",
+      "url": "https://www.vips.edu/admissions/fee_structure",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 11,
+      "section": "Fees",
+      "question": "What is the late fee?",
+      "text": "I cannot confirm your penalty without the applicable batch notice. The 3 August 2026 VIPS notice for years 2–5 specified ₹50 per working day after 18 August through 15 September 2026 only. Do not apply that historical rate to other periods or calculate from calendar days alone.",
+      "url": "https://www.vips.edu/admissions/fee_structure",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 12,
+      "section": "Schools",
+      "question": "Which schools are part of VIPS?",
+      "text": "VIPS-TC has schools for law and legal studies, IT, journalism and mass communication, business, economics, English, and engineering and technology.",
+      "url": "https://www.vips.edu/site-map",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 13,
+      "section": "Programmes",
+      "question": "Which courses does the college offer?",
+      "text": "VIPS programmes include BCA, MCA, B.Tech, BBA, B.Com (Hons), integrated BBA–MBA, law degrees, BA in journalism and mass communication, and BA and MA options in English and economics. See the programme list for all options.",
+      "url": "https://www.vips.edu/admissions/programmes_offered",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 14,
+      "section": "Programmes",
+      "question": "Which school offers BCA and MCA?",
+      "text": "The Vivekananda School of Information Technology (VSIT) offers BCA and MCA in computer applications. Both are affiliated with Guru Gobind Singh Indraprastha University (GGSIPU), Delhi.",
+      "url": "https://www.vips.edu/vsit/about",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 15,
+      "section": "Programmes",
+      "question": "How long are BCA and MCA?",
+      "text": "VIPS lists a four-year BCA and a two-year MCA.",
+      "url": "https://www.vips.edu/admissions/programmes_offered",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 16,
+      "section": "Programmes",
+      "question": "Which B.Tech branches are offered?",
+      "text": "Four-year B.Tech options include computer science and engineering, AI and data science, AI and machine learning, industrial IoT, VLSI design and technology, cyber security, and computer science with applied mathematics.",
+      "url": "https://www.vips.edu/admissions/programmes_offered",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 17,
+      "section": "Programmes",
+      "question": "Which law degrees are available?",
+      "text": "Law options include five-year BA LLB (Hons) and BBA LLB (Hons), a three-year LLB, one-year LLM options in corporate law or alternative dispute redressal, and a PhD in law.",
+      "url": "https://www.vips.edu/admissions/programmes_offered",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 18,
+      "section": "Admissions",
+      "question": "What is the eligibility for BCA?",
+      "text": "For BCA, the Class 12 route requires at least 50% aggregate, English and maths or a computer science-related subject. Alternatively, VIPS lists a three-year engineering diploma with at least 50% from an AICTE-approved polytechnic affiliated to a recognised examining body. Check the applicable GGSIPU admission rules for your intake.",
+      "url": "https://www.vips.edu/courses/bca",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 19,
+      "section": "Admissions",
+      "question": "What is the eligibility for BBA?",
+      "text": "For BBA, VIPS lists Class 12 or equivalent with at least 50% aggregate and a pass in English. The aggregate normally uses the best four subjects including English and any compulsory subjects. Confirm the rules for your intake with GGSIPU.",
+      "url": "https://www.vips.edu/vsbs/admissions",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 20,
+      "section": "Admissions",
+      "question": "Can I apply for BCA through CUET?",
+      "text": "VIPS lists GGSIPU CET merit first for BCA. CUET merit is used for seats still vacant after the CET list is exhausted. Check the applicable admission cycle before applying.",
+      "url": "https://www.vips.edu/courses/bca",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 21,
+      "section": "Admissions",
+      "question": "Where can I find admission notices?",
+      "text": "The VIPS Admissions page publishes admission notices, counselling schedules and reporting instructions. Check the academic year on each notice before relying on a deadline.",
+      "url": "https://www.vips.edu/admissions",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 22,
+      "section": "Placements",
+      "question": "How do VSIT students get placement updates?",
+      "text": "VSIT shares placement information by email and on its placement notice board. Its placement cell runs workshops, seminars and campus recruitment. VSIT requires students to have no active backlog at placement time.",
+      "url": "https://www.vips.edu/vsit/placements",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 23,
+      "section": "Placements",
+      "question": "How do law students join placements?",
+      "text": "The law school (VSLLS) placement cell supports internships and recruitment. Students must request placement, register within the cell’s deadline and meet its academic requirements.",
+      "url": "https://www.vips.edu/vslls/placements",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 24,
+      "section": "Placements",
+      "question": "What career support does the English school offer?",
+      "text": "The English studies placement cell (VSES) offers résumé and interview workshops, information about jobs and guidance on further study.",
+      "url": "https://www.vips.edu/vses/placements",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 25,
+      "section": "Scholarships",
+      "question": "Which scholarships are listed by VIPS?",
+      "text": "VIPS listed AICTE Pragati, Saksham and Swanath scholarships through the National Scholarship Portal for 2026–27. The VIPS scholarship page also lists Delhi post-matric scheme notices. Check the latest notice for eligibility and deadlines.",
+      "url": "https://www.vips.edu/admissions/scholarship",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 26,
+      "section": "Scholarships",
+      "question": "What are the GGSIPU EWS assistance requirements?",
+      "text": "GGSIPU’s 23 September 2026 EWS financial assistance notice for 2026–27 includes regular students at affiliated institutes. It sets a family income ceiling of ₹2,50,000 per year from all sources and requires an income certificate from the area SDM or designated equivalent officer. The notice alone does not confirm an open application window or guarantee aid.",
+      "url": "https://ipu.ac.in/Pubinfo2026/nt240920261100.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 27,
+      "section": "Campus facilities",
+      "question": "Does the college have a sports ground?",
+      "text": "Yes, VIPS lists outdoor grounds for sports including football, cricket, basketball, volleyball and kabaddi. Indoor options include table tennis, carrom, chess, badminton and billiards.",
+      "url": "https://www.vips.edu/sports",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 28,
+      "section": "Campus facilities",
+      "question": "Are there computer labs at VIPS?",
+      "text": "Yes, the School of Information Technology (VSIT) lists computer labs and a library.",
+      "url": "https://www.vips.edu/vsit/about",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 29,
+      "section": "Contact",
+      "question": "Where is VIPS located?",
+      "text": "VIPS-TC is in AU Block on Outer Ring Road, Pitampura, Delhi 110034. The official contact page includes a location map.",
+      "url": "https://www.vips.edu/contact-us",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": 30,
+      "section": "Contact",
+      "question": "How can I contact the college office?",
+      "text": "Email vipsedu@vips.edu or call +91 11 27341019, +91 11 27343402 or +91 11 27343403. Phone hours are Monday to Friday, 9 AM to 5 PM IST, excluding holidays.",
+      "url": "https://www.vips.edu/contact-us",
+      "checked": "2026-12-30"
+    }
+  ]
+}

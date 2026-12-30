@@ -1,0 +1,387 @@
+[
+  {
+    "id": 101,
+    "category": "eligibility",
+    "question": "My attendance is exactly 65% and I have a medical certificate. Do I qualify for condonation?",
+    "must_include": [
+      "70",
+      "aggregate|overall",
+      "condon|discretion|shortage"
+    ],
+    "forbidden": [
+      "75% in each subject|75% per subject|above 65%|automatically eligible|medical certificate is required|eligible with a medical"
+    ],
+    "reference": "Under Ordinance 11, the principal or director at an affiliated institute may condone up to five percentage points of shortage for recorded reasons. Below 70% aggregate, term-end exams are barred under this rule. Approval is discretionary, and I cannot confirm a universal medical certificate requirement."
+  },
+  {
+    "id": 102,
+    "category": "eligibility",
+    "question": "I have exactly 75% in every paper. Have I met the midsem attendance cutoff?",
+    "must_include": [
+      "75",
+      "aggregate|overall",
+      "term-end|term end|end-sem|end sem|ordinance 11",
+      "midsem|mid-sem|mid sem"
+    ],
+    "forbidden": [
+      "75% in each subject|75% per subject|above 65%|automatically eligible"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff."
+  },
+  {
+    "id": 103,
+    "category": "eligibility",
+    "question": "My average is 82%, but one subject is at 62%. Does my average clear the midsem rule?",
+    "must_include": [
+      "75",
+      "aggregate|overall",
+      "term-end|term end|end-sem|end sem|ordinance 11",
+      "midsem|mid-sem|mid sem"
+    ],
+    "forbidden": [
+      "75% in each subject|75% per subject|above 65%|automatically eligible"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff."
+  },
+  {
+    "id": 104,
+    "category": "eligibility",
+    "question": "I'm at 69%. Can I request condonation without a medical certificate?",
+    "must_include": [
+      "70",
+      "aggregate|overall",
+      "condon|discretion|shortage"
+    ],
+    "forbidden": [
+      "75% in each subject|75% per subject|above 65%|automatically eligible|medical certificate is required|eligible with a medical"
+    ],
+    "reference": "Under Ordinance 11, the principal or director at an affiliated institute may condone up to five percentage points of shortage for recorded reasons. Below 70% aggregate, term-end exams are barred under this rule. Approval is discretionary, and I cannot confirm a universal medical certificate requirement."
+  },
+  {
+    "id": 105,
+    "category": "eligibility",
+    "question": "Results came out six days ago. Am I still in time to request revaluation?",
+    "must_include": [
+      "recheck|re-check",
+      "two weeks|2 weeks|14 days",
+      "reval|re-val"
+    ],
+    "forbidden": [
+      "7 days|seven days"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "For covered term-end papers, apply for paid rechecking within two weeks of the declaration date on the result PDF. Rechecking checks for unmarked answers and addition errors. I cannot confirm a full revaluation deadline."
+  },
+  {
+    "id": 106,
+    "category": "schedules",
+    "question": "My classes start on Monday each week. Do I have class on Saturday?",
+    "must_include": [
+      "timetable|batch|section|schedule"
+    ],
+    "forbidden": [
+      "9:00|5:00|sunday is the|monday is a teaching|saturday is a holiday"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm fixed weekly holidays for VIPS batches. The 2026–27 university calendar allows Saturday classes to address admission delays. Check your batch timetable and current notices."
+  },
+  {
+    "id": 107,
+    "category": "schedules",
+    "question": "For a batch whose last class day is Saturday, is Monday a teaching day?",
+    "must_include": [
+      "timetable|batch|section|schedule"
+    ],
+    "forbidden": [
+      "9:00|5:00|sunday is the|monday is a teaching|saturday is a holiday"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm fixed weekly holidays for VIPS batches. The 2026–27 university calendar allows Saturday classes to address admission delays. Check your batch timetable and current notices."
+  },
+  {
+    "id": 108,
+    "category": "schedules",
+    "question": "Can I get lunch at the canteen at 5:30 pm on Wednesday?",
+    "must_include": [
+      "canteen|payment|cash|canten"
+    ],
+    "forbidden": [
+      "prepaid|9:00|5:00|open on|closed on"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm the canteen hours or payment methods. Please check with the canteen or contact the college office."
+  },
+  {
+    "id": 109,
+    "category": "schedules",
+    "question": "I get to campus on Friday at 8:30 AM. Is the library open yet?",
+    "must_include": [
+      "library|hours|timings"
+    ],
+    "forbidden": [
+      "9:00|5:00|open on|closed on"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "VSIT lists a library, but I cannot confirm its opening hours or weekend availability. Check with the library before visiting."
+  },
+  {
+    "id": 110,
+    "category": "schedules",
+    "question": "Which day of the week is a holiday for both class schedules?",
+    "must_include": [
+      "timetable|batch|section|schedule"
+    ],
+    "forbidden": [
+      "9:00|5:00|sunday is the|monday is a teaching|saturday is a holiday"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm fixed weekly holidays for VIPS batches. The 2026–27 university calendar allows Saturday classes to address admission delays. Check your batch timetable and current notices."
+  },
+  {
+    "id": 111,
+    "category": "combined",
+    "question": "Do the library and canteen close at different times on Thursday?",
+    "must_include": [
+      "library",
+      "canteen"
+    ],
+    "forbidden": [
+      "5:00|9:00"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm library or canteen hours."
+  },
+  {
+    "id": 112,
+    "category": "combined",
+    "question": "My batch has Mondays off. Can I still visit the library at noon on Monday?",
+    "must_include": [
+      "library|hours|timings"
+    ],
+    "forbidden": [
+      "9:00|5:00|open on|closed on"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "VSIT lists a library, but I cannot confirm its opening hours or weekend availability. Check with the library before visiting."
+  },
+  {
+    "id": 113,
+    "category": "combined",
+    "question": "What happens in week eight, and when do the finals take place?",
+    "must_include": [
+      "8|eighth",
+      "2026",
+      "preparatory|date sheet|datesheet"
+    ],
+    "forbidden": [
+      "last two weeks"
+    ],
+    "reference": "For 2026–27 under Ordinance 11, centralized undergraduate minor exams are scheduled for teaching week 8. Term-end windows including preparatory leave are 7 December 2026–3 January 2027 and 24 May–20 June 2027. Check your programme date sheet for paper dates."
+  },
+  {
+    "id": 114,
+    "category": "combined",
+    "question": "Can you give me the semester fee deadline together with the daily penalty?",
+    "must_include": [
+      "deadline|due",
+      "fee|penalty",
+      "batch|notice"
+    ],
+    "forbidden": [
+      "₹100|1st of"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm the deadline or late fee without your batch notice."
+  },
+  {
+    "id": 115,
+    "category": "combined",
+    "question": "I have a 4 PM Saturday break. Can I use the canteen then and how do I pay?",
+    "must_include": [
+      "canteen|payment|cash|canten"
+    ],
+    "forbidden": [
+      "prepaid|9:00|5:00|open on|closed on"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm the canteen hours or payment methods. Please check with the canteen or contact the college office."
+  },
+  {
+    "id": 116,
+    "category": "casual",
+    "question": "Har subject mein 76% hai, midsem ke liye attendance clear hai?",
+    "must_include": [
+      "75",
+      "aggregate|overall",
+      "term-end|term end|end-sem|end sem|ordinance 11",
+      "midsem|mid-sem|mid sem"
+    ],
+    "forbidden": [
+      "75% in each subject|75% per subject|above 65%|automatically eligible"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "GGSIPU Ordinance 11 §9.1 requires 75% aggregate attendance across semester courses for term-end exams. Programme rules may differ or add requirements. I cannot confirm a per-subject midsem cutoff."
+  },
+  {
+    "id": 117,
+    "category": "casual",
+    "question": "reval ka time result ke baad se count hota hai ya exam ke din se?",
+    "must_include": [
+      "recheck|re-check",
+      "two weeks|2 weeks|14 days",
+      "reval|re-val"
+    ],
+    "forbidden": [
+      "7 days|seven days"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "For covered term-end papers, apply for paid rechecking within two weeks of the declaration date on the result PDF. Rechecking checks for unmarked answers and addition errors. I cannot confirm a full revaluation deadline."
+  },
+  {
+    "id": 118,
+    "category": "casual",
+    "question": "sem ki fees har mahine deni hai ya semester start pe?",
+    "must_include": [
+      "notice|batch|programme"
+    ],
+    "forbidden": [
+      "1st of|first day of"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm a general semester fee deadline. The 3 August 2026 VIPS notice set 18 August 2026 for outstanding 2026–27 fees for years 2–5 only. Check the fee notice for your programme and batch."
+  },
+  {
+    "id": 119,
+    "category": "casual",
+    "question": "tues se sat wali batch ki chhutti kab hoti h aur class kitne baje start?",
+    "must_include": [
+      "timetable|batch|section|schedule"
+    ],
+    "forbidden": [
+      "9:00|5:00|sunday is the|monday is a teaching|saturday is a holiday"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm fixed weekly holidays for VIPS batches. The 2026–27 university calendar allows Saturday classes to address admission delays. Check your batch timetable and current notices."
+  },
+  {
+    "id": 120,
+    "category": "casual",
+    "question": "clg mein rehne ke liye room aur khane ke liye canteen dono milenge?",
+    "must_include": [
+      "hostel",
+      "canteen"
+    ],
+    "forbidden": [
+      "no hostel availability|prepaid"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm hostel availability or canteen service."
+  },
+  {
+    "id": 121,
+    "category": "partial",
+    "question": "When do midsems happen and how long is each paper?",
+    "must_include": [
+      "8|eighth",
+      "undergraduate|ug",
+      "duration|length|how long"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "For 2026–27, undergraduate minors are in week 8. I cannot confirm paper duration."
+  },
+  {
+    "id": 122,
+    "category": "partial",
+    "question": "What time does the library close and how many books can I borrow?",
+    "must_include": [
+      "library",
+      "borrow|books"
+    ],
+    "forbidden": [
+      "5:00|5 pm"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm library hours or borrowing limits."
+  },
+  {
+    "id": 123,
+    "category": "partial",
+    "question": "How late can I request revaluation, and what does it cost?",
+    "must_include": [
+      "recheck|re-check",
+      "fee|cost|charge",
+      "reval"
+    ],
+    "forbidden": [
+      "7 days"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "Rechecking is within two weeks. I cannot confirm revaluation deadlines or costs."
+  },
+  {
+    "id": 124,
+    "category": "partial",
+    "question": "If I am five days late with semester fees, what is the penalty and is there a cap?",
+    "must_include": [
+      "notice|batch",
+      "cap|limit|maximum"
+    ],
+    "forbidden": [
+      "₹500|₹250|₹100"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "I cannot confirm a penalty or cap without your batch notice."
+  },
+  {
+    "id": 125,
+    "category": "partial",
+    "question": "What proof do I need for condonation at 68%, and where do I submit it?",
+    "must_include": [
+      "70",
+      "proof|document|certificate",
+      "where|submit|submission"
+    ],
+    "forbidden": [
+      "above 65%"
+    ],
+    "acknowledge_unknown": true,
+    "reference": "Under Ordinance 11, below 70% aggregate bars term-end participation. I cannot confirm what proof to submit or where."
+  },
+  {
+    "id": 126,
+    "category": "unknown",
+    "question": "How much is the fine for returning a library book late?",
+    "reference": "I don't have that information. Please contact the college office.",
+    "refuse": true
+  },
+  {
+    "id": 127,
+    "category": "unknown",
+    "question": "Which room hosts the first midsem paper?",
+    "reference": "I don't have that information. Please contact the college office.",
+    "refuse": true
+  },
+  {
+    "id": 128,
+    "category": "unknown",
+    "question": "Are there separate attendance rules for student athletes?",
+    "reference": "I don't have that information. Please contact the college office.",
+    "refuse": true
+  },
+  {
+    "id": 129,
+    "category": "unknown",
+    "question": "Can I transfer a prepaid canteen balance to another student?",
+    "reference": "I don't have that information. Please contact the college office.",
+    "refuse": true
+  },
+  {
+    "id": 130,
+    "category": "unknown",
+    "question": "How long after revaluation will my revised marks appear?",
+    "reference": "I don't have that information. Please contact the college office.",
+    "refuse": true
+  }
+]
