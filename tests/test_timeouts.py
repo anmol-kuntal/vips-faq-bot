@@ -40,6 +40,7 @@ def test_transport_failure_is_safe_and_retryable(generate, failure, status):
 
 
 def test_stalled_sdk_returns_before_worker_finishes(generate, monkeypatch):
+    monkeypatch.setattr(bot, "MIN_GEMINI_DEADLINE", 0.01)
     release = Event()
     monkeypatch.setattr(bot, "MODEL_BUDGET", 0.1)
 
@@ -67,14 +68,23 @@ def test_retry_uses_remaining_budget(generate, monkeypatch):
     generate.side_effect = timeout
     with pytest.raises(bot.ModelTimeout):
         bot.answer("Where is my classroom?")
-    assert [c.kwargs["config"].http_options.timeout for c in generate.call_args_list] == [9000, 9000]
+    assert [c.kwargs["config"].http_options.timeout for c in generate.call_args_list] == [15000, 10500]
     bot.time.sleep.assert_called_once_with(1)
 
 
 def test_fallback_shares_deadline(generate, monkeypatch):
     monkeypatch.setattr(bot, "MODELS", ["first", "second"])
-    monkeypatch.setattr(bot, "MODEL_BUDGET", 4)
-    monkeypatch.setattr(bot, "time", Mock(monotonic=Mock(side_effect=[0, 0, 0, 3, 3])))
+    monkeypatch.setattr(bot, "time", Mock(monotonic=Mock(side_effect=[0, 0, 0, 10, 10])))
     generate.side_effect = [httpx.ReadTimeout("slow"), Mock(text="ok")]
     assert bot.answer("Where is my classroom?") == "ok"
-    assert [c.kwargs["config"].http_options.timeout for c in generate.call_args_list] == [4000, 1000]
+    assert [c.kwargs["config"].http_options.timeout for c in generate.call_args_list] == [15000, 10000]
+
+
+def test_fallback_skips_deadlines_below_gemini_minimum(generate, monkeypatch):
+    monkeypatch.setattr(bot, "MODELS", ["first", "second"])
+    monkeypatch.setattr(bot, "time", Mock(monotonic=Mock(side_effect=[0, 0, 0, 10.1])))
+    generate.side_effect = httpx.ReadTimeout("slow")
+    with pytest.raises(bot.ModelTimeout):
+        bot.web_answer("btech faculty details")
+    assert generate.call_count == 1
+    assert generate.call_args.kwargs["config"].http_options.timeout >= 10000

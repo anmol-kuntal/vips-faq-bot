@@ -19,7 +19,8 @@ from rules import local_result
 load_dotenv(override=True)
 
 MODEL_BUDGET = 20.0
-ATTEMPT_TIMEOUT = 9.0
+ATTEMPT_TIMEOUT = 15.0
+MIN_GEMINI_DEADLINE = 10.0  # Shorter SDK deadlines are rejected with HTTP 400.
 _model_workers = ThreadPoolExecutor(max_workers=16, thread_name_prefix="gemini")
 
 
@@ -336,7 +337,7 @@ def _generate(question, config, cited=False, current_question=None):
     for attempt in range(3):
         for index, model in enumerate(MODELS):
             remaining = deadline - time.monotonic()
-            if remaining < 0.001:
+            if remaining < MIN_GEMINI_DEADLINE:
                 raise ModelTimeout()
             if index:
                 event("model_fallback", attempt=attempt + 1, model_index=index)
@@ -383,7 +384,7 @@ def _generate(question, config, cited=False, current_question=None):
                     raise
                 last_error = ModelTimeout() if e.code == 504 else e
         if attempt < 2:
-            if time.monotonic() + 2 ** attempt >= deadline:
+            if deadline - time.monotonic() - 2 ** attempt < MIN_GEMINI_DEADLINE:
                 raise ModelTimeout()
             event("model_retry", attempt=attempt + 2, delay_seconds=2 ** attempt)
             time.sleep(2 ** attempt)

@@ -70,7 +70,7 @@ Open [the chat](http://127.0.0.1:8000/) or check [health](http://127.0.0.1:8000/
 
 ## Gemini timeouts
 
-The CLI and web app allow 20 seconds for Gemini generation, including queueing, backoff and model fallbacks. Each SDK attempt sets network operation timeouts to at most 9 seconds or the remaining budget. A pool of 16 workers per process bounds concurrent synchronous model calls. A running SDK call may finish after its caller stops waiting. Its late response is discarded and cannot populate the cache.
+The CLI and web app allow 20 seconds for Gemini generation, including queueing, backoff and model fallbacks. Each SDK attempt uses up to 15 seconds, capped by the remaining budget. Gemini requires a minimum 10-second deadline, so retries and model fallbacks are skipped when fewer than 10 seconds remain. A pool of 16 workers per process bounds concurrent synchronous model calls. A running SDK call may finish after its caller stops waiting. Its late response is discarded and cannot populate the cache.
 
 The web API returns HTTP 504 on timeout and 503 for other transport failures. The browser aborts a stalled request after 25 seconds and offers Retry. Failed turns stay out of conversation memory. Allow for network and server overhead when setting hosting timeouts. The previous evaluation predates these limits.
 
