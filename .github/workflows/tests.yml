@@ -33,12 +33,24 @@ jobs:
       - name: Build the runtime image
         run: docker build -t vips-faq-bot:test .
       - name: Smoke test the container
+        shell: bash
         run: |
           docker run -d --name faq-test -p 127.0.0.1:8080:8080 \
             -e PORT=8080 -e GEMINI_API_KEY=test-key-not-real vips-faq-bot:test
           trap 'docker logs faq-test; docker rm -f faq-test' EXIT
           url=http://127.0.0.1:8080
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$url/health" | jq -e '.status == "ok"'
+          # Docker may reset connections before Uvicorn starts listening.
+          for attempt in {1..30}; do
+            if health=$(curl -fsS --max-time 3 "$url/health"); then
+              break
+            fi
+            if [[ "$attempt" == 30 ]]; then
+              echo "::error::Container did not respond to /health after 30 attempts"
+              exit 1
+            fi
+            sleep 1
+          done
+          jq -e '.status == "ok"' <<< "$health"
           curl -fsS "$url/" | grep -F 'VIPS FAQ Bot'
           curl -fsS "$url/facilities" | jq -e 'has("Library") and has("Canteen")'
           curl -fsS --json '{"question":"What is the late fee?"}' "$url/ask" | jq -e '.sources[0].id == 11'
