@@ -193,7 +193,7 @@ def test_web_sources_filtered_and_cached():
     assert first["answer"] == answer.answer
     assert [s["id"] for s in first["sources"]] == [9]
     assert first["sources"][0]["section"] == "Library"
-    assert "cannot confirm" in first["sources"][0]["text"]
+    assert "weekend availability are not listed" in first["sources"][0]["text"]
 
 
 def test_invalid_output_retries_and_refusal_has_no_sources():

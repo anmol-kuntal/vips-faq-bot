@@ -21,7 +21,7 @@ def test_shared_policy():
     for stale in ("₹100", "valid medical certificate", "no hostel", "prepaid basis", "within 7 days"):
         assert stale not in instruction
     assert "working day" in bot.answer("Late fee for 3 days")
-    assert "cannot confirm" in bot.answer("Class timings")
+    assert "section timetable" in bot.answer("Class timings")
 
 
 def test_verified_topics_and_web_sources(monkeypatch):

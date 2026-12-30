@@ -5,6 +5,7 @@
 !bot.py
 !cli.py
 !event_log.py
+!faculty.py
 !knowledge.py
 !knowledge_base.json
 !rate_limit.py

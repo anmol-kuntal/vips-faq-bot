@@ -130,8 +130,8 @@ def test_unknown_prompt_version_raises(gemini):
 @pytest.mark.parametrize("version", ["v4", "v5"])
 def test_candidate_is_opt_in(gemini, version):
     gemini.models.generate_content.return_value = ok()
-    bot.answer("Fees?")
-    bot.answer("Fees?", prompt_version=version)
+    bot.answer("How much is the first semester fee?")
+    bot.answer("How much is the first semester fee?", prompt_version=version)
     default, candidate = gemini.models.generate_content.call_args_list
     assert default.kwargs["config"].system_instruction == bot.generation_settings("v3")["system_instruction"]
     instruction = candidate.kwargs["config"].system_instruction

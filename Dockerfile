@@ -15,7 +15,7 @@ RUN apt-get update \
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
-COPY dashboard.html metrics.py app.py bot.py cli.py event_log.py knowledge.py knowledge_base.json rate_limit.py response_cache.py rules.py ./
+COPY dashboard.html metrics.py app.py bot.py cli.py event_log.py faculty.py knowledge.py knowledge_base.json rate_limit.py response_cache.py rules.py ./
 COPY static/index.html ./static/index.html
 
 RUN install -d -o appuser -g appuser /app/data

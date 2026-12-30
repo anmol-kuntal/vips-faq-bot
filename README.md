@@ -19,6 +19,12 @@ The web app uses `web_answer(question)` and the CLI uses `answer(question)`. All
 
 Explicit versions such as `answer(question, "v3")` bypass local rules so the prompt evaluation stays model-only. Before expanding the knowledge base, 19 of the 88 existing questions matched local rules and all 19 passed the rubric. This measures coverage of these particular questions only.
 
+## B.Tech faculty directories
+
+For requests such as “btech faculty details” or “CSE faculty list”, the web app and CLI fetch public faculty names and roles from the official VSET Computer Science and Allied, Electronics Engineering, and Applied Science and Humanities directories. Only fixed department URLs are fetched. No student text is sent to VIPS. Parsed lists are cached per worker for one hour, in addition to the normal standalone answer cache.
+
+The answer includes examples and links to full lists. If the website is unavailable or the page format changes, the bot provides directory links without inventing names. This integration does not search arbitrary websites or individual biographies.
+
 ## Answer sources
 
 `POST /ask` returns an `answer` and a `sources` array. Expand **FAQ knowledge base** beneath an answer to read the section, entry number and full text. Each entry includes a review date and a link. See the [evidence review](knowledge_base.md) for the scope of the first 11 entries. Links for unconfirmed details direct students to relevant resources or the contact office. The web topic list loads the new questions from `GET /topics`. Adding an entry to the `verified` list in `knowledge_base.json` updates the suggestions, exact-match replies and model context after restart.

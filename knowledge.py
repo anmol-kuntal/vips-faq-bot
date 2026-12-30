@@ -18,7 +18,7 @@ class Source(Policy):
 
     @model_validator(mode="after")
     def check_link(self):
-        publishers = {"www.vips.edu", "learn.engineering.vips.edu", "ipu.ac.in", "www.ipu.ac.in"}
+        publishers = {"www.vips.edu", "www.engineering.vips.edu", "learn.engineering.vips.edu", "ipu.ac.in", "www.ipu.ac.in"}
         if self.url.scheme != "https" or self.url.host not in publishers:
             raise ValueError("Expected an official VIPS or GGSIPU HTTPS link")
         return self

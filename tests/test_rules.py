@@ -10,21 +10,21 @@ from rules import local_answer
     ("My attendance is 65%. Can I apply for condonation?", "Below 70% aggregate"),
     ("Can I apply for condonation with 65.01% attendance?", "recorded reasons"),
     ("74.99% attendance", "discretionary"),
-    ("I have 69% attendance without a medical certificate", "cannot confirm a universal medical"),
+    ("I have 69% attendance without a medical certificate", "universal medical certificate requirement is not listed"),
     ("My attendance is 75%", "aggregate"),
-    ("Am I eligible for midsems with 100% attendance?", "cannot confirm a per-subject"),
+    ("Am I eligible for midsems with 100% attendance?", "does not specify a per-subject"),
     ("Is 75% attendance required for end-semester exams too?", "Ordinance 11"),
-    ("How long do I have for revaluation?", "cannot confirm a full revaluation"),
+    ("How long do I have for revaluation?", "does not specify a deadline for full revaluation"),
     ("How do I apply for rechecking?", "two weeks"),
     ("I paid my fees 1 day late", "working day"),
     ("What is the late fee for 5 days?", "15 September 2026"),
-    ("My classes start on Monday each week. Do I have class on Saturday?", "cannot confirm"),
+    ("My classes start on Monday each week. Do I have class on Saturday?", "does not specify a fixed day off"),
     ("For a batch whose last class day is Saturday, is Monday a teaching day?", "timetable"),
-    ("Which day of the week is a holiday for both class schedules?", "cannot confirm"),
-    ("Is Saturday a holiday for all batches?", "cannot confirm"),
-    ("Is there a hostel?", "cannot confirm"),
-    ("Is the library open on Sunday?", "cannot confirm"),
-    ("Can I pay at the canteen with cash?", "cannot confirm"),
+    ("Which day of the week is a holiday for both class schedules?", "does not specify a fixed day off"),
+    ("Is Saturday a holiday for all batches?", "does not specify a fixed day off"),
+    ("Is there a hostel?", "hostel availability and fees are not listed"),
+    ("Is the library open on Sunday?", "weekend availability are not listed"),
+    ("Can I pay at the canteen with cash?", "Ask the canteen directly"),
 ])
 def test_local_answers(question, expected):
     assert expected in local_answer(question)
@@ -46,7 +46,7 @@ def test_default_uses_rules_and_explicit_prompt_uses_model(monkeypatch):
     model.models.generate_content.return_value.text = "Model answer"
     monkeypatch.setattr(bot, "client", model)
     question = "I paid my fees 3 days late."
-    assert "cannot confirm your penalty" in bot.answer(question)
+    assert "Use your batch notice" in bot.answer(question)
     model.models.generate_content.assert_not_called()
     assert bot.answer(question, "v3") == "Model answer"
     model.models.generate_content.assert_called_once()
@@ -65,7 +65,7 @@ def test_api_uses_rules_without_calling_gemini(monkeypatch):
     client = TestClient(app.app)
     body = {"question": "Is Monday a teaching day for the Tuesday to Saturday batch?"}
     response = client.post("/ask", json=body)
-    assert "cannot confirm fixed weekly holidays" in response.json()["answer"]
+    assert "weekly holidays" in response.json()["answer"]
     assert client.post("/ask", json=body).status_code == 429
     model.models.generate_content.assert_not_called()
 
@@ -79,7 +79,7 @@ def test_fine_is_only_a_dated_example(question):
     answer = local_answer(question)
     assert "working day" in answer and "years 2–5" in answer
     assert "18 August" in answer and "15 September 2026" in answer
-    assert "cannot confirm" in answer
+    assert "does not specify a rate for other periods" in answer
     assert "₹100" not in answer and "₹300" not in answer
 
 
@@ -120,3 +120,25 @@ def test_multiple_requests_reach_model_intact(question, monkeypatch):
 def test_attendance_with_supporting_context_stays_local():
     question = "My attendance is 68% and I have a medical certificate. Can I apply for condonation?"
     assert "Below 70% aggregate" in local_answer(question)
+
+
+def test_short_questions_lead_to_useful_answers():
+    first = bot.web_answer("Eligibility?")
+    assert first.answer.endswith("?") and not first.source_ids
+    history = [bot.Turn(question="Eligibility?", answer=first.answer)]
+    assert bot.web_answer("BCA", history=history).source_ids == [18]
+    assert bot.web_answer("BTech branches").source_ids == [16]
+    assert "deadline" in bot.answer("fees")
+    assert "library" in bot.answer("timings")
+
+
+def test_suggestions_avoid_repeated_refusal_language():
+    for entry in bot.KB.verified:
+        assert "i cannot" not in local_answer(entry.question).lower()
+
+
+def test_programme_deadline_avoids_unrelated_historical_date():
+    reply = bot.web_answer("What is the last date to pay BTech fees?")
+    assert reply.source_ids == [10]
+    assert "batch" in reply.answer and "18 August" not in reply.answer
+    assert local_answer("What is the deadline for BTech fees and hostel fees?") is None

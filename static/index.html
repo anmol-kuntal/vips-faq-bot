@@ -46,11 +46,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 /* ---------- chat column ---------- */
 .chat { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
 .top { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.status { flex: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; color: var(--muted); }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: var(--muted); }
-.dot.open { background: var(--ok); }
-.dot.closed { background: var(--warn); }
-.tools { display: flex; gap: 8px; }
+.tools { display: flex; margin-left: auto; gap: 8px; }
 .tool { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 15px; }
 .tool:hover { border-color: var(--accent); }
 
@@ -93,7 +89,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 #send { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 12px 22px; font-weight: 600; cursor: pointer; }
 #send:disabled { opacity: .5; cursor: not-allowed; }
 
-#openMenu, .identity .brand, .tools svg, .compactStatus { display: none; }
+#openMenu, .identity .brand, .tools svg { display: none; }
 .identity { display: contents; }
 
 /* ---------- mobile ---------- */
@@ -105,9 +101,6 @@ details[open] > summary::after { transform: rotate(45deg); }
   .top { flex: none; }
   .identity { flex: 1; display: grid; gap: 2px; }
   .identity .brand, .menuHead h2 { display: block; margin: 0; font: 700 19px/1.15 var(--display); letter-spacing: -.5px; }
-  .status { gap: 2px 14px; font-size: 12px; line-height: 1.3; }
-  .compactStatus { display: inline; }
-  .compactStatus ~ span { display: none; }
   .log { padding: 16px var(--gutter); }
   .composer { padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); }
   .field { min-width: 0; }
@@ -124,7 +117,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   #topics details[open] { border-color: var(--accent); }
   #topics .q { background: var(--bg); min-height: 44px; font-size: 16px; }
   #topics .q:hover { border-color: var(--accent); }
-  .tools { gap: 12px; }
+  .tools { margin-left: 0; gap: 12px; }
   .tools .tool { flex: 1; display: flex; gap: 6px; align-items: center; justify-content: center; padding: 10px 6px; min-height: 46px; background: var(--surface); font-weight: 600; border-radius: 12px; }
   .tools svg { display: block; width: 18px; height: 18px; }
 }
@@ -145,7 +138,6 @@ details[open] > summary::after { transform: rotate(45deg); }
     <header class="top">
       <div class="identity">
         <h1 class="brand">VIPS FAQ Bot</h1>
-        <div class="status" id="status" aria-live="polite"></div>
       </div>
       <button class="iconButton" id="openMenu" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
@@ -260,36 +252,6 @@ fetch("/topics").then(res => res.ok ? res.json() : {}).then(groups => {
   Object.entries(groups).forEach(addTopic);
 }).catch(() => {});
 
-/* ---------- campus hours verification ---------- */
-async function renderStatus() {
-  const status = $("status");
-  try {
-    const response = await fetch("/facilities", { cache: "no-store" });
-    if (!response.ok) throw new Error("Status unavailable");
-    const facilities = await response.json();
-    const entries = Object.entries(facilities);
-    const labels = [];
-    if (entries.length > 1 && entries.every(([, info]) =>
-        info.open === null && info.message === entries[0][1].message)) {
-      const compact = document.createElement("span");
-      compact.className = "compactStatus";
-      compact.textContent = entries.map(([name]) => name).join(" & ") + " " + entries[0][1].message;
-      labels.push(compact);
-    }
-    for (const [name, info] of entries) {
-      const label = document.createElement("span");
-      const dot = document.createElement("span");
-      dot.className = info.open === null ? "dot" : info.open ? "dot open" : "dot closed";
-      label.append(dot, name + " " + info.message);
-      labels.push(label);
-    }
-    status.replaceChildren(...labels);
-  } catch {
-    status.textContent = "Campus hours unavailable";
-  }
-}
-renderStatus();
-
 /* ---------- theme ---------- */
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
@@ -329,6 +291,21 @@ function typeOut(el, text) {
 function addSources(el, sources) {
   if (!sources?.length) return;
   const stick = nearBottom();
+  if (sources.every(s => new URL(s.url).hostname === "www.engineering.vips.edu")) {
+    const links = document.createElement("div");
+    links.className = "sources";
+    for (const source of sources) {
+      const link = document.createElement("a");
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = source.section + " directory ↗";
+      links.append(link);
+    }
+    el.append(links);
+    if (stick) toBottom();
+    return;
+  }
   const details = document.createElement("details");
   details.className = "sources";
   const summary = document.createElement("summary");

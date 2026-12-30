@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from google.genai import errors
 from pydantic import BaseModel, Field, StrictBool
 
-from bot import FALLBACK, EmptyResponseError, ModelTimeout, Turn, relevant_turns, topics as question_topics, web_answer
+from bot import DirectoryAnswer, FALLBACK, EmptyResponseError, ModelTimeout, Turn, relevant_turns, topics as question_topics, web_answer
 from event_log import event, request_id
 from knowledge import KB, Source
 from metrics import Metrics, Usage, usage
@@ -143,7 +143,7 @@ def classify_reply(body, answer):
     text = answer.casefold().replace("’", "'")
     if text == FALLBACK.casefold():
         return topic, "unanswered"
-    if re.search(r"\b(cannot confirm|can't confirm|unconfirmed|(?:don't|do not) have (?:that )?information)\b", text):
+    if re.search(r"\b(cannot confirm|can't confirm|unconfirmed|not listed|does not specify|(?:don't|do not) have (?:that )?information)\b", text):
         return topic, "uncertain"
     return topic, "other"
 
@@ -173,7 +173,8 @@ def ask(body: AskRequest, request: Request, response: Response):
             result = answer_cache.get_or_load(question, load)
         if not hasattr(request.state, "cache"):
             request.state.cache = "hit"
-        sources = [s for s in KB.sources() if s.id in result.source_ids]
+        sources = (result.directories if isinstance(result, DirectoryAnswer)
+                   else [s for s in KB.sources() if s.id in result.source_ids])
         response.headers["Cache-Control"] = "no-store"
         try:
             response.headers["X-Conversation-Token"] = metrics.conversation_token(

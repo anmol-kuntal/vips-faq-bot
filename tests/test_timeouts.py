@@ -85,6 +85,6 @@ def test_fallback_skips_deadlines_below_gemini_minimum(generate, monkeypatch):
     monkeypatch.setattr(bot, "time", Mock(monotonic=Mock(side_effect=[0, 0, 0, 10.1])))
     generate.side_effect = httpx.ReadTimeout("slow")
     with pytest.raises(bot.ModelTimeout):
-        bot.web_answer("btech faculty details")
+        bot.web_answer("Where is my classroom?")
     assert generate.call_count == 1
     assert generate.call_args.kwargs["config"].http_options.timeout >= 10000
